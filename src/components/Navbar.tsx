@@ -1,0 +1,66 @@
+import { useState } from "react";
+import { Menu, X, ShoppingCart, User, Search } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export const Navbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <div className="flex-shrink-0">
+            <h1 className="text-2xl font-bold text-primary font-serif">Vedessa</h1>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            <a href="#" className="text-foreground hover:text-primary transition-colors">Home</a>
+            <a href="#categories" className="text-foreground hover:text-primary transition-colors">Wellness</a>
+            <a href="#products" className="text-foreground hover:text-primary transition-colors">Products</a>
+            <a href="#about" className="text-foreground hover:text-primary transition-colors">About</a>
+            <a href="#contact" className="text-foreground hover:text-primary transition-colors">Contact</a>
+          </div>
+
+          {/* Desktop Actions */}
+          <div className="hidden md:flex items-center space-x-4">
+            <Button variant="ghost" size="icon">
+              <Search className="h-5 w-5" />
+            </Button>
+            <Button variant="ghost" size="icon">
+              <User className="h-5 w-5" />
+            </Button>
+            <Button variant="ghost" size="icon">
+              <ShoppingCart className="h-5 w-5" />
+            </Button>
+          </div>
+
+          {/* Mobile menu button */}
+          <div className="md:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Navigation */}
+      {isMenuOpen && (
+        <div className="md:hidden animate-fade-in">
+          <div className="px-2 pt-2 pb-3 space-y-1 bg-background border-t border-border">
+            <a href="#" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">Home</a>
+            <a href="#categories" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">Wellness</a>
+            <a href="#products" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">Products</a>
+            <a href="#about" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">About</a>
+            <a href="#contact" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">Contact</a>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+};
