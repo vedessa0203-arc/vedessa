@@ -18,10 +18,10 @@ export const Navbar = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <Link to="/" className="text-foreground hover:text-primary transition-colors">Home</Link>
-            <a href="#categories" className="text-foreground hover:text-primary transition-colors">Wellness</a>
+            <Link to="/wellness" className="text-foreground hover:text-primary transition-colors">Wellness</Link>
             <Link to="/products" className="text-foreground hover:text-primary transition-colors">Products</Link>
-            <a href="#about" className="text-foreground hover:text-primary transition-colors">About</a>
-            <a href="#contact" className="text-foreground hover:text-primary transition-colors">Contact</a>
+            <Link to="/about" className="text-foreground hover:text-primary transition-colors">About</Link>
+            <Link to="/contact" className="text-foreground hover:text-primary transition-colors">Contact</Link>
           </div>
 
           {/* Desktop Actions */}
@@ -55,10 +55,10 @@ export const Navbar = () => {
         <div className="md:hidden animate-fade-in">
           <div className="px-2 pt-2 pb-3 space-y-1 bg-background border-t border-border">
             <Link to="/" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">Home</Link>
-            <a href="#categories" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">Wellness</a>
+            <Link to="/wellness" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">Wellness</Link>
             <Link to="/products" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">Products</Link>
-            <a href="#about" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">About</a>
-            <a href="#contact" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">Contact</a>
+            <Link to="/about" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">About</Link>
+            <Link to="/contact" className="block px-3 py-2 text-foreground hover:text-primary hover:bg-accent rounded-md transition-colors">Contact</Link>
           </div>
         </div>
       )}
