@@ -25,7 +25,7 @@ export default function ProductDetail() {
         .from('products')
         .select('*')
         .eq('slug', slug)
-        .single();
+        .maybeSingle();
 
       if (error) throw error;
       setProduct(data);
