@@ -14,7 +14,418 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      blog_posts: {
+        Row: {
+          author: string
+          category: string
+          content: string
+          created_at: string
+          excerpt: string
+          id: string
+          image_url: string | null
+          published: boolean | null
+          slug: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author: string
+          category: string
+          content: string
+          created_at?: string
+          excerpt: string
+          id?: string
+          image_url?: string | null
+          published?: boolean | null
+          slug: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          category?: string
+          content?: string
+          created_at?: string
+          excerpt?: string
+          id?: string
+          image_url?: string | null
+          published?: boolean | null
+          slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      cart_items: {
+        Row: {
+          created_at: string
+          id: string
+          product_id: string
+          quantity: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          product_id: string
+          quantity?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          product_id?: string
+          quantity?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cart_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dosha_quiz_results: {
+        Row: {
+          created_at: string
+          dominant_dosha: Database["public"]["Enums"]["dosha_type"]
+          id: string
+          kapha_score: number
+          pitta_score: number
+          quiz_answers: Json | null
+          user_id: string | null
+          vata_score: number
+        }
+        Insert: {
+          created_at?: string
+          dominant_dosha: Database["public"]["Enums"]["dosha_type"]
+          id?: string
+          kapha_score?: number
+          pitta_score?: number
+          quiz_answers?: Json | null
+          user_id?: string | null
+          vata_score?: number
+        }
+        Update: {
+          created_at?: string
+          dominant_dosha?: Database["public"]["Enums"]["dosha_type"]
+          id?: string
+          kapha_score?: number
+          pitta_score?: number
+          quiz_answers?: Json | null
+          user_id?: string | null
+          vata_score?: number
+        }
+        Relationships: []
+      }
+      faqs: {
+        Row: {
+          answer: string
+          category: string
+          created_at: string
+          display_order: number
+          id: string
+          question: string
+        }
+        Insert: {
+          answer: string
+          category: string
+          created_at?: string
+          display_order?: number
+          id?: string
+          question: string
+        }
+        Update: {
+          answer?: string
+          category?: string
+          created_at?: string
+          display_order?: number
+          id?: string
+          question?: string
+        }
+        Relationships: []
+      }
+      ingredients: {
+        Row: {
+          benefits: string[] | null
+          created_at: string
+          description: string
+          dosha_effects: string | null
+          id: string
+          image_url: string | null
+          name: string
+          sanskrit_name: string | null
+          slug: string
+        }
+        Insert: {
+          benefits?: string[] | null
+          created_at?: string
+          description: string
+          dosha_effects?: string | null
+          id?: string
+          image_url?: string | null
+          name: string
+          sanskrit_name?: string | null
+          slug: string
+        }
+        Update: {
+          benefits?: string[] | null
+          created_at?: string
+          description?: string
+          dosha_effects?: string | null
+          id?: string
+          image_url?: string | null
+          name?: string
+          sanskrit_name?: string | null
+          slug?: string
+        }
+        Relationships: []
+      }
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          price: number
+          product_id: string
+          quantity: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          price: number
+          product_id: string
+          quantity: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          price?: number
+          product_id?: string
+          quantity?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          id: string
+          notes: string | null
+          order_number: string
+          shipping_address: string
+          shipping_city: string
+          shipping_country: string
+          shipping_state: string
+          shipping_zip: string
+          status: Database["public"]["Enums"]["order_status"]
+          total_amount: number
+          tracking_number: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          notes?: string | null
+          order_number: string
+          shipping_address: string
+          shipping_city: string
+          shipping_country?: string
+          shipping_state: string
+          shipping_zip: string
+          status?: Database["public"]["Enums"]["order_status"]
+          total_amount: number
+          tracking_number?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          notes?: string | null
+          order_number?: string
+          shipping_address?: string
+          shipping_city?: string
+          shipping_country?: string
+          shipping_state?: string
+          shipping_zip?: string
+          status?: Database["public"]["Enums"]["order_status"]
+          total_amount?: number
+          tracking_number?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          benefits: string[] | null
+          category: string
+          compare_at_price: number | null
+          created_at: string
+          description: string
+          id: string
+          image_url: string | null
+          ingredients: string[] | null
+          is_featured: boolean | null
+          name: string
+          price: number
+          rating: number | null
+          review_count: number | null
+          short_description: string | null
+          slug: string
+          stock_quantity: number
+          updated_at: string
+          usage_instructions: string | null
+        }
+        Insert: {
+          benefits?: string[] | null
+          category: string
+          compare_at_price?: number | null
+          created_at?: string
+          description: string
+          id?: string
+          image_url?: string | null
+          ingredients?: string[] | null
+          is_featured?: boolean | null
+          name: string
+          price: number
+          rating?: number | null
+          review_count?: number | null
+          short_description?: string | null
+          slug: string
+          stock_quantity?: number
+          updated_at?: string
+          usage_instructions?: string | null
+        }
+        Update: {
+          benefits?: string[] | null
+          category?: string
+          compare_at_price?: number | null
+          created_at?: string
+          description?: string
+          id?: string
+          image_url?: string | null
+          ingredients?: string[] | null
+          is_featured?: boolean | null
+          name?: string
+          price?: number
+          rating?: number | null
+          review_count?: number | null
+          short_description?: string | null
+          slug?: string
+          stock_quantity?: number
+          updated_at?: string
+          usage_instructions?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          address: string | null
+          city: string | null
+          country: string | null
+          created_at: string
+          dosha_type: Database["public"]["Enums"]["dosha_type"] | null
+          email: string
+          full_name: string | null
+          id: string
+          phone: string | null
+          state: string | null
+          updated_at: string
+          zip_code: string | null
+        }
+        Insert: {
+          address?: string | null
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          dosha_type?: Database["public"]["Enums"]["dosha_type"] | null
+          email: string
+          full_name?: string | null
+          id: string
+          phone?: string | null
+          state?: string | null
+          updated_at?: string
+          zip_code?: string | null
+        }
+        Update: {
+          address?: string | null
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          dosha_type?: Database["public"]["Enums"]["dosha_type"] | null
+          email?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          state?: string | null
+          updated_at?: string
+          zip_code?: string | null
+        }
+        Relationships: []
+      }
+      reviews: {
+        Row: {
+          comment: string
+          created_at: string
+          id: string
+          product_id: string
+          rating: number
+          title: string
+          user_id: string
+        }
+        Insert: {
+          comment: string
+          created_at?: string
+          id?: string
+          product_id: string
+          rating: number
+          title: string
+          user_id: string
+        }
+        Update: {
+          comment?: string
+          created_at?: string
+          id?: string
+          product_id?: string
+          rating?: number
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +434,20 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      dosha_type:
+        | "vata"
+        | "pitta"
+        | "kapha"
+        | "vata_pitta"
+        | "pitta_kapha"
+        | "vata_kapha"
+        | "tridoshic"
+      order_status:
+        | "pending"
+        | "processing"
+        | "shipped"
+        | "delivered"
+        | "cancelled"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +574,23 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      dosha_type: [
+        "vata",
+        "pitta",
+        "kapha",
+        "vata_pitta",
+        "pitta_kapha",
+        "vata_kapha",
+        "tridoshic",
+      ],
+      order_status: [
+        "pending",
+        "processing",
+        "shipped",
+        "delivered",
+        "cancelled",
+      ],
+    },
   },
 } as const
