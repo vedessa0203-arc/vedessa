@@ -148,9 +148,11 @@ const ContactPage = () => {
                     <p className="text-sm text-muted-foreground mb-3">
                       Have a question? Check out our FAQ section for quick answers to common questions.
                     </p>
-                    <Button variant="outline" className="w-full">
-                      View FAQs
-                    </Button>
+                    <a href="/faq">
+                      <Button variant="outline" className="w-full">
+                        View FAQs
+                      </Button>
+                    </a>
                   </CardContent>
                 </Card>
               </div>
