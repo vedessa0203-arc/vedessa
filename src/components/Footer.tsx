@@ -32,10 +32,10 @@ export const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
             <ul className="space-y-2">
-              <li><a href="#" className="text-secondary-foreground/80 hover:text-primary transition-colors">About Us</a></li>
-              <li><a href="#" className="text-secondary-foreground/80 hover:text-primary transition-colors">Products</a></li>
-              <li><a href="#" className="text-secondary-foreground/80 hover:text-primary transition-colors">Blog</a></li>
-              <li><a href="#" className="text-secondary-foreground/80 hover:text-primary transition-colors">Contact</a></li>
+              <li><a href="/about" className="text-secondary-foreground/80 hover:text-primary transition-colors">About Us</a></li>
+              <li><a href="/products" className="text-secondary-foreground/80 hover:text-primary transition-colors">Products</a></li>
+              <li><a href="/ingredients" className="text-secondary-foreground/80 hover:text-primary transition-colors">Ingredients</a></li>
+              <li><a href="/contact" className="text-secondary-foreground/80 hover:text-primary transition-colors">Contact</a></li>
             </ul>
           </div>
 
@@ -43,10 +43,10 @@ export const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-4">Support</h3>
             <ul className="space-y-2">
-              <li><a href="#" className="text-secondary-foreground/80 hover:text-primary transition-colors">FAQ</a></li>
-              <li><a href="#" className="text-secondary-foreground/80 hover:text-primary transition-colors">Shipping</a></li>
-              <li><a href="#" className="text-secondary-foreground/80 hover:text-primary transition-colors">Returns</a></li>
-              <li><a href="#" className="text-secondary-foreground/80 hover:text-primary transition-colors">Privacy Policy</a></li>
+              <li><a href="/faq" className="text-secondary-foreground/80 hover:text-primary transition-colors">FAQ</a></li>
+              <li><a href="/terms" className="text-secondary-foreground/80 hover:text-primary transition-colors">Terms & Conditions</a></li>
+              <li><a href="/privacy" className="text-secondary-foreground/80 hover:text-primary transition-colors">Privacy Policy</a></li>
+              <li><a href="/contact" className="text-secondary-foreground/80 hover:text-primary transition-colors">Returns</a></li>
             </ul>
           </div>
 
